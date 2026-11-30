@@ -204,9 +204,11 @@ public class CharacterObject : MonoBehaviour, IHittable
                 }
 
                 //Update State Machine
-                UpdateState();
+                if (Vector3.Distance(transform.position, GameEngine.gameEngine.mainCharacter.transform.position) <= 16f) 
+                    UpdateState();
                 //Update Physcis
-                UpdatePhysics();
+                if (Vector3.Distance(transform.position, GameEngine.gameEngine.mainCharacter.transform.position) <= 16f)
+                    UpdatePhysics();
                 //
             }
             UpdateTimers();
@@ -323,6 +325,7 @@ public class CharacterObject : MonoBehaviour, IHittable
         currentStateTime = 0;
         //currentState = 0;
         prevStateTime = -1;
+        conditionalEffect = false;
     }
     void EndState()
     {
@@ -332,6 +335,7 @@ public class CharacterObject : MonoBehaviour, IHittable
         StartState(currentState);
         ArmorOff();
         RendererCheck();
+        conditionalEffect = false;
     }
     void UpdateStateEvents()
     {
@@ -1362,6 +1366,7 @@ public class CharacterObject : MonoBehaviour, IHittable
         if (!isKinzecterOut)
         {
             SpawnKinzecter(offsetX, offsetY);
+            kinzecter.GetComponent<Kinzecter>().ThrowKinzecter(characterObject, new Vector3(Direction * onWall, 0, 0));
         }
         else
         {
@@ -1405,9 +1410,6 @@ public class CharacterObject : MonoBehaviour, IHittable
         var offset = new Vector3(offsetX * Direction, offsetY, 0);
         GameObject newbullet = Instantiate(nonBulletObjects[0], transform.position + offset, Quaternion.identity);
         kinzecter = newbullet;
-
-        int onWall = wallFlag ? -1 : 1;
-        kinzecter.GetComponent<Kinzecter>().ThrowKinzecter(characterObject, new Vector3(Direction*onWall, 0, 0));
 
         //kinzecter.GetComponent<Hitbox>().character = characterObject;
         isKinzecterOut = true;
@@ -1805,9 +1807,15 @@ public class CharacterObject : MonoBehaviour, IHittable
             healthManager.ChangeMeter((int)_val);
         }
     }
-    public void OnPoorMeter()
+    bool conditionalEffect = false;
+    public void OnPoorMeter(float meter)
     {
-        healthManager.PoorMeterShake();
+        if (conditionalEffect==false)
+        {
+            healthManager.PoorMeterShake();
+            TextPopup.Create(transform.position + Vector3.up*2, meter);
+            conditionalEffect = true;
+        }
     }
     public void OnSkillUsed()
     {
@@ -2358,7 +2366,7 @@ public class CharacterObject : MonoBehaviour, IHittable
     [SerializeField] private bool isAggroRange, isLongRange, isShortRange;
     [IndexedItem(IndexedItemAttribute.IndexedItemType.STATES)]
     public int[] closeAttackState, rangedAttackState, desperationCAStates, desperationRAStates;
-    private bool desperation = false;
+    private bool desperationTrigger = false, desperationMode = false;
 
     [Tooltip("0 = MoveForward, 1 = MoveTowards, 2 = JumpAction, 3 = Float")]
     public int enemyType;
@@ -2467,7 +2475,10 @@ public class CharacterObject : MonoBehaviour, IHittable
                     {
                         attackStep = 0;
                     }
-                    StartStateFromScript(rangedAttackState[attackStep]);
+                    if (desperationMode)
+                        StartStateFromScript(desperationRAStates[attackStep]);
+                    else
+                        StartStateFromScript(rangedAttackState[attackStep]);
                     attackStep++;
                 }
                 if (isShortRange && closeAttackState.Length > 0)
@@ -2477,11 +2488,14 @@ public class CharacterObject : MonoBehaviour, IHittable
                     {
                         attackStep = 0;
                     }
-                    StartStateFromScript(closeAttackState[attackStep]);
-                    attackStep++;
+                    if (desperationMode)
+                        StartStateFromScript(desperationCAStates[attackStep]);
+                    else
+                        StartStateFromScript(closeAttackState[attackStep]);
+                        attackStep++;
                 }
             }
-            if (desperation)
+            if (desperationTrigger)
             {
                 DesperationActivate();
             }
@@ -2506,7 +2520,7 @@ public class CharacterObject : MonoBehaviour, IHittable
 
     public void OnDesperation()
     {
-        desperation = true;
+        desperationTrigger = true;
         
         //attackCooldown *= 0.5f;
     }
@@ -2514,13 +2528,14 @@ public class CharacterObject : MonoBehaviour, IHittable
     private void DesperationActivate()
     {
         characterAnim.SetFloat("aniHealthState", 1);
-        closeAttackState = desperationCAStates;
-        rangedAttackState = desperationRAStates;
+        //closeAttackState = desperationCAStates;
+        //rangedAttackState = desperationRAStates;
         StartStateFromScript(desperationTransitionState);
         attackStep = 0;
         dashCooldown += 100;
         hitStun = 0;
-        desperation = false;
+        desperationMode = true;
+        desperationTrigger = false;
     }
 
     public void OnDeath()
@@ -2531,7 +2546,8 @@ public class CharacterObject : MonoBehaviour, IHittable
         StartStateFromScript(deathStateIndex);
         controlType = ControlType.DEAD;
         invulCooldown = 0f;
-
+        characterAnim.SetFloat("aniHealthState", 0);
+        desperationMode = false;
         ChangeSpriteColors(0, Color.white, Color.clear);
 
         Screenshake(2, .4f);
@@ -2594,6 +2610,8 @@ public class CharacterObject : MonoBehaviour, IHittable
     public void OnDeSpawn()
     {
         controlType = ControlType.DEAD;
+        characterAnim.SetFloat("aniHealthState", 0);
+        desperationMode = false;
         StartStateFromScript(0);
     }
     public void OnDummySpawn()

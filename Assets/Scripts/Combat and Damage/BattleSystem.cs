@@ -19,10 +19,12 @@ public class BattleSystem : MonoBehaviour
     [SerializeField] private string battleStartText = "TATAKAE!", battleEndText = "FINISH!", battleStartAudio = "Enemy/Spawn", battleEndAudio = "Cutscene/Sword Brandish";
     [SerializeField] private int spawnIndex;
     public int activeWaveCount;
+    [SerializeField] private float activeWaveTime = 2;
     private enum State { Idle, Active, Conclusion }
     [SerializeField] private State battleState;
     [SerializeField] Wave[] waveArray;
-    [SerializeField] ColliderTrigger collTrigger;
+    [SerializeField] GameObject collTrigger;
+    [SerializeField] GameObject[] bossDoors;
     private enum BattleStyle { Enemies, Floors };
     [SerializeField] private BattleStyle battleStyle;
     private List<Wave> activeWaveList;
@@ -48,6 +50,8 @@ public class BattleSystem : MonoBehaviour
         musicManager = MusicManager.instance;
 
         stageTheme = musicManager.stageTheme;
+
+        activeWaveTime = waveArray[activeWaveCount].timer;
     }
     private int enemyNum()
     {
@@ -66,28 +70,29 @@ public class BattleSystem : MonoBehaviour
                 
                 break;
             case State.Active:
-                for (int i = activeWaveCount;i<waveArray.Length;)
+                if(activeWaveCount < waveArray.Length)
                 {
-                    Wave wave = waveArray[i];
+                    Wave wave = waveArray[activeWaveCount];
                     wave.spawnFXIndex = spawnIndex;
-                    if (wave.timer>=2)
+                    if (activeWaveTime == wave.timer)
                     {
+                        CheckNumOfEnemies();
                         switch (battleStyle)
                         {
                             case BattleStyle.Enemies:
                                 if (!wave.bossBattle)
-                                    wave.SpawnPortals();
+                                    wave.SpawnPortals(wave);
                                 break;
                             case BattleStyle.Floors:
-                                wave.SpawnPortals();
+                                wave.SpawnPortals(wave);
                                 break;
                             default:
                                 break;
                         }
                         
                     }
-                    if (wave.timer > 0f)
-                        wave.timer -= Time.deltaTime;
+                    if (activeWaveTime > 0f)
+                        activeWaveTime -= Time.deltaTime;
                     else
                     {
                         if (!wave.alreadySpawned)
@@ -96,20 +101,21 @@ public class BattleSystem : MonoBehaviour
                             wave.active=true;
                             wave.alreadySpawned = true;
                         }
+                        TestBattleOver();
                     }
-                        CheckNumOfEnemies();
                     if (wave.IsWaveOver()&&wave.active)
                     {
                         OnWaveEnd?.Invoke();
                         wave.active = false;
+                        activeWaveTime = waveArray[activeWaveCount].timer;
                         activeWaveCount++;
-                        continue;
                     }
-                    else break;
-                    
+                }
+                else
+                {
+                    TestBattleOver();
                 }
                 enemySpawnList.RemoveAll(e => !e.IsAlive());
-                TestBattleOver();
                 break;
             default:
                 break;
@@ -121,24 +127,86 @@ public class BattleSystem : MonoBehaviour
     {
         if (battleState == State.Idle)
         {
+            BossDoors(true);
+            if (EnemySpawner.spawnerInstance != null)
+            {
+                EnemySpawner.spawnerInstance.SetEnemyRoom(true);
+            }
+            activeWaveTime = waveArray[activeWaveCount].timer;
+            activeWaveCount = 0;
+            foreach (Wave wave in waveArray)
+            {
+                wave.alreadySpawned = false;
+                wave.listAlreadyChecked = false;
+                foreach (EnemySpawn enemy in wave.enemySpawnArray)
+                {
+                    enemy.RespawnPrep();
+                }
+            }
+
             GameEngine.gameEngine.mainCharacter.StartStateFromScript(217);//120 frames ambushed state just like the timer in the battle system is set to 2 seconds
 
-            if (Mission.instance!=null)
+            if (Mission.instance != null)
             {
                 Mission.instance.RewardChainKillTimer(4);
             }
             StartBattleUI();
             audioManager.PlaySound(battleStartAudio);
+            if (EnemySpawner.spawnerInstance)
+                EnemySpawner.spawnerInstance.SetEnemyRoom(true);
 
-            
             musicManager.StartBGM(battleTheme);
 
             battleState = State.Active;
             OnBattleStarted.Invoke();
         }
     }
+
+    private void BossDoors(bool active)
+    {
+        if (bossDoors!=null)
+        {
+            foreach (GameObject door in bossDoors)
+            {
+                door.SetActive(active);
+            }
+        }
+    }
+
+    public void RestartBattle()
+    {
+        CleanTransforms();
+        if (collTrigger)
+            collTrigger.SetActive(true);
+        BossDoors(false);
+        battleState = State.Idle;
+        activeWaveTime = waveArray[activeWaveCount].timer;
+        enemySpawnList.Clear();
+    }
+    public void FailBattle()
+    {
+        battleState = State.Idle;
+        HideUI(0);
+        foreach (EnemySpawn enemy in enemySpawnList)
+        {
+            enemy.DeSpawn();
+        }
+        RestartBattle();
+        if (EnemySpawner.spawnerInstance != null)
+            EnemySpawner.spawnerInstance.SetEnemyRoom(false);
+    }
+    private void CleanTransforms()
+    {
+        battleFightText.transform.DOComplete();
+        enemyCounter.DOComplete();
+        numOfEnemies.transform.DOComplete();
+        enemyIcon.transform.DOComplete();
+    }
+
     private void StartBattleUI()
     {
+        CleanTransforms();
+
         battleFightText.text = battleStartText;
         battleFightText.transform.DOScale(8, 0f);
         battleFightText.DOColor(Color.white, 0.25f);
@@ -159,23 +227,32 @@ public class BattleSystem : MonoBehaviour
     }
     private void EndBattleUI()
     {
-        battleFightText.text = battleEndText;
+        BossDoors(false);
+        CleanTransforms();
 
+        battleFightText.text = battleEndText;
+        //Show Text UI
         battleFightText.DOColor(Color.white, 0.5f);
         battleFightText.transform.DOScale(1, 0.5f);
+        float lengthAnim = 1f;
+        numOfEnemies.transform.DOScale(2f, lengthAnim);
+        numOfEnemies.DOColor(Color.clear, lengthAnim);
 
-        numOfEnemies.transform.DOScale(2f, 1f);
-        numOfEnemies.DOColor(Color.clear, 1f);
-
-        enemyIcon.DOColor(Color.clear, 1f);
-
-        battleFightText.transform.DOScale(8, .25f).SetDelay(1f);
-        battleFightText.DOColor(Color.clear, 0.25f).SetDelay(1f);
-
-        enemyCounter.DOAnchorPos(startingLocation, 0).SetDelay(1f);
-        numOfEnemies.transform.DOScale(1, .5f);
-        battleFightText.transform.DOScale(1, 0).SetDelay(1f);
+        enemyIcon.DOColor(Color.clear, lengthAnim);
+        //Hide UI
+        HideUI(lengthAnim);
     }
+
+    private void HideUI(float delay)
+    {
+        battleFightText.transform.DOScale(8, .25f).SetDelay(delay);
+        battleFightText.DOColor(Color.clear, 0.25f).SetDelay(delay);
+
+        enemyCounter.DOAnchorPos(startingLocation, 0).SetDelay(delay);
+        numOfEnemies.transform.DOScale(1, .5f);
+        battleFightText.transform.DOScale(1, 0).SetDelay(delay);
+    }
+
     private void CheckNumOfEnemies()
     {
         foreach (Wave wave in waveArray)
@@ -195,8 +272,8 @@ public class BattleSystem : MonoBehaviour
                     }
                     wave.enemySpawnArray=waveSpawnEnemyList.ToArray();
                 }
-                if (wave.enemySpawnArray != null)
-                    waveSpawnEnemyList.AddRange(wave.enemySpawnArray);
+                //if (wave.enemySpawnArray != null)
+                //    waveSpawnEnemyList.AddRange(wave.enemySpawnArray);
 
                 foreach (EnemySpawn enemySpawn in waveSpawnEnemyList)
                 {
@@ -207,10 +284,10 @@ public class BattleSystem : MonoBehaviour
         }
     }
 
-        private void SpawnWave(Wave wave)
+    private void SpawnWave(Wave wave)
     {
         List<EnemySpawn> waveSpawnEnemyList = new List<EnemySpawn>();
-        if (wave.enemySpawnContainer!=null)
+        if (wave.enemySpawnContainer != null)
         {
             foreach (Transform transform in wave.enemySpawnContainer)
             {
@@ -219,8 +296,8 @@ public class BattleSystem : MonoBehaviour
                     waveSpawnEnemyList.Add(enemySpawn);
             }
         }
-        if (wave.enemySpawnArray != null)
-            waveSpawnEnemyList.AddRange(wave.enemySpawnArray);
+        //if (wave.enemySpawnArray != null)
+        //    waveSpawnEnemyList.AddRange(wave.enemySpawnArray);
 
         foreach (EnemySpawn enemySpawn in waveSpawnEnemyList)
         {
@@ -276,11 +353,9 @@ public class BattleSystem : MonoBehaviour
         }
         EndBattleUI();
         battleState = State.Conclusion;
+
+        EnemySpawner.spawnerInstance.SetEnemyRoom(false);
     }
-    //public void RestartTimer()
-    //{
-    //    Mission.instance.BeginTimer();
-    //}
     private bool IsBattleOver()
     {
         foreach (Wave wave in waveArray)
@@ -306,11 +381,11 @@ public class BattleSystem : MonoBehaviour
         public bool bossBattle = false;
         public int spawnFXIndex;
         [HideInInspector]public bool active;
-        public void SpawnPortals()
+        public void SpawnPortals(Wave wave)
         {
             if (spawnFXIndex > 0)
             {
-                foreach (EnemySpawn enemySpawn in enemySpawnArray)
+                foreach (EnemySpawn enemySpawn in wave.enemySpawnArray)
                 {
                     GameEngine.GlobalPrefab(spawnFXIndex, enemySpawn.gameObject, -1, -1);
                 }

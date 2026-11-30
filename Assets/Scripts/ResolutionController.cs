@@ -30,7 +30,7 @@ public class ResolutionController : MonoBehaviour, ISelectHandler, IDeselectHand
         {
             resSlider.value = index;
             SetResolutionSlider(index);
-            Debug.Log("Set Slider position to default: " + resSlider.value);
+            //Debug.Log("Set Slider position to default: " + resSlider.value);
         }
         else
         {

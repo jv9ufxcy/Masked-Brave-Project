@@ -26,7 +26,7 @@ public class GameEngine : MonoBehaviour,IDataPersistence
     public int globalMovelistIndex, maxIndex=2;
     public int extraSpecialMeter;
     public UnityEvent OnFormChange;
-
+    public Transform TextPopup;
     public MoveList CurrentMoveList()
     {
         return coreData.moveLists[globalMovelistIndex];

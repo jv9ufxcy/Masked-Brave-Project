@@ -7,6 +7,7 @@ public class EnemySpawner : MonoBehaviour
     public Transform enemyContainer;
     public EnemySpawn[] enemies;
     public List<EnemySpawn> soloEnemies = new List<EnemySpawn>();
+    public List<EnemySpawn> killedEnemies = new List<EnemySpawn>();
     public Vector2 rand = new Vector2(0, 2);
     public Transform playerChar;
     private bool battleOn = false;
@@ -70,31 +71,24 @@ public class EnemySpawner : MonoBehaviour
         if (collision.CompareTag("Enemy")&&!battleOn)
         {
             EnemySpawn E = collision.gameObject.GetComponent<EnemySpawn>();
-            if (soloEnemies.Contains(E)&&!E.IsSpawned)
+            if (soloEnemies.Contains(E)&&E.currentState == EnemySpawn.SpawnState.Despawned&&!killedEnemies.Contains(E))
             {
-                if (respawn)
+                if (!E.IsSpawned)
                 {
-                    ReturnEnemyAlive();
-                    StartCoroutine(RespawnEvent(E));
+                    SpawnEnemy(E);
+                    //Debug.Log("Spawned: " + E.name);
                 }
                 else
                 {
-                    if(!E.isKilled)
-                        SpawnEnemy(E);
+                    //ReturnEnemyAlive();
+                    StartCoroutine(RespawnEvent(E));
+                    //Debug.Log("ReSpawned: " + E.name);
                 }
             }
         }
     }
 
-    private void ReturnEnemyAlive()
-    {
-        foreach (EnemySpawn enemy in soloEnemies)
-        {
-            enemy.isKilled = false;
-        }
-    }
-
-    bool respawn = false;
+    
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.CompareTag("Enemy"))
@@ -103,15 +97,47 @@ public class EnemySpawner : MonoBehaviour
             if (soloEnemies.Contains(E))
             {
                 DeSpawnEnemy(E);
-                respawn = true;
+                if (E.currentState==EnemySpawn.SpawnState.Killed&&!killedEnemies.Contains(E))
+                {
+                    killedEnemies.Add(E);
+                    E.SpawnStateSwitch(2);
+                }
+                else
+                    E.SpawnStateSwitch(0);
+                //respawn = true;
             }
         }
+    }
+    public void ClearKillList(List<EnemySpawn> checkpointEnemies)
+    {
+        killedEnemies = new List<EnemySpawn>(checkpointEnemies);
+        ReturnEnemyAlive();
     }
     public void SpawnEnemy(EnemySpawn enemy)
     {
         enemy.Spawn(0);
     }
+    private void ReturnEnemyAlive()
+    {
+        foreach (EnemySpawn enemy in soloEnemies)
+        {
+            
+            if (!killedEnemies.Contains(enemy))//if enemy was not saved in checkpoint, and was killed, revive them
+            {
+                
+                if (enemy.currentState==EnemySpawn.SpawnState.Killed)
+                {
+                    enemy.RespawnPrep();
+                }
+                else
+                    DeSpawnEnemy(enemy);
 
+            }
+            
+        }
+    }
+
+    //bool respawn = false;
     private IEnumerator RespawnEvent(EnemySpawn enemy)
     {
         GameEngine.GlobalPrefabPosition(enemy.spawnFXIndex, enemy.SpawnPos, -1, -1);

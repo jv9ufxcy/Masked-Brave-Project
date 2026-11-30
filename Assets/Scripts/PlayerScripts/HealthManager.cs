@@ -221,6 +221,14 @@ public class HealthManager : MonoBehaviour
 
     public void SetMaxHealth()
     {
+        switch (UI)
+        {
+            case UIType.PLAYER:
+                HealthVisualManager.healthSystemStatic.Heal((int)maxHealth);
+                //UpdateFillForHeal();
+                deathCoroutineStarted = false;
+                break;
+        }
         //PoiseReset();
         currentHealth = maxHealth;
         if(rend!=null)
@@ -393,7 +401,7 @@ public class HealthManager : MonoBehaviour
     }
 
 
-    void SetDefaultMeter()
+    public void SetDefaultMeter()
     {
         currentMeter = 0;
         UpdateMeter();

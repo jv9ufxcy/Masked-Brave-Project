@@ -27,10 +27,14 @@ public class Mission : MonoBehaviour,IDataPersistence
     [SerializeField] private string timeCounter = "Time: 00:00.00";
     public float elapsedTime, savedTime;
     public float bestTime, maxTime;
+    [Header("BattleFights")]
+    [Space]
+    [SerializeField]private BattleSystem[] battleSystems;
+
     [Header("Score On Reload")]
     [Space]
     public int savedScore;
-
+    public List<EnemySpawn> EnemiesKilled = new List<EnemySpawn>();
     public float enemiesKilled, enemyKillReq;
 
     public float damageCount, damageTaken, damageTakenMax, retryCount, retryTaken, retryMax;
@@ -97,12 +101,28 @@ public class Mission : MonoBehaviour,IDataPersistence
 
     private void RestartMission()
     {
-        StartCoroutine(InitializeCoRoutine());
+        foreach (BattleSystem battleFight in battleSystems)
+        {
+            battleFight.FailBattle();
+        }
+        //StartCoroutine(InitializeCoRoutine());
         //Initialize();
         elapsedTime = savedTime;
         StartCoroutine(DelayedScoreReset());
+        ScoreMultiplier = 1;
         BeginTimer();
+
+        mainChar.FaceDir(1);
         mainChar.controlType = CharacterObject.ControlType.PLAYER;
+        mainChar.healthManager.SetMaxHealth();
+        mainChar.healthManager.SetDefaultMeter();
+        if (isSpecialCase)
+        {
+            SpecialCaseStartingForm(startingForm);
+        }
+        else
+            mainChar.StartStateFromScript(armamentHenshin);
+
         MusicManager.instance.StartBGM(stageTheme);
         Debug.Log("Mission Restarted");
     }
@@ -110,6 +130,7 @@ public class Mission : MonoBehaviour,IDataPersistence
     {
         yield return new WaitForFixedUpdate();
         MissionPoints = savedScore;
+        EnemySpawner.spawnerInstance.ClearKillList(EnemiesKilled);
     }
     private void Initialize()
     {
@@ -120,6 +141,7 @@ public class Mission : MonoBehaviour,IDataPersistence
         scoreMultiplicandText = PauseManager.pauseManager.pointsText[6];
         scoreMultiplierText = PauseManager.pauseManager.pointsText[7];
         totalScoreText = PauseManager.pauseManager.pointsText[8];
+
         scoreRectTransform = scoreMultiplierText.transform.parent.GetComponent<RectTransform>();
         kudosHandler = scoreRectTransform.GetComponentInChildren<KudosHandler>();
         scorePos = scoreRectTransform.anchoredPosition;
@@ -253,6 +275,7 @@ public class Mission : MonoBehaviour,IDataPersistence
     {
         savedTime = elapsedTime;
         savedScore = MissionPoints;
+        EnemiesKilled = EnemySpawner.spawnerInstance.killedEnemies;
     }
 
     private IEnumerator UpdateTimer()
@@ -580,6 +603,7 @@ public class Mission : MonoBehaviour,IDataPersistence
     {
         retryTaken--;
         retryCount++;
+        FailScore();
         isReload = true;
     }
     public void OnMissionPoint(int point) 

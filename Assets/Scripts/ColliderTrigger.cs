@@ -11,6 +11,7 @@ public class ColliderTrigger : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             OnPlayerEnterTrigger.Invoke();
+            Debug.Log("Triggered!");
         }
     }
     private void OnTriggerExit2D(Collider2D collision)

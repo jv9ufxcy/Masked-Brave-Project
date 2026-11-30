@@ -8,16 +8,18 @@ public class EnemySpawn : MonoBehaviour, ISpawnable
     private HealthManager enemyHealth;
     private CharacterObject character;
     private EnemySpawner eSpawner;
-    public bool IsSpawned, isKilled=false;
+    public bool IsSpawned, isKilled = false;
     private Vector3 spawnPos;
     public int spawnFXIndex = 13;
     private Transform container;
+    public enum SpawnState {Despawned, Spawned, Killed };
+    public SpawnState currentState;
     public static EnemySpawn GetClosestEnemy(Vector3 position, float maxRange)
     {
         EnemySpawn closest = null;
         foreach (EnemySpawn enemy in enemyList)
         {
-            if (enemy != null&&enemy.IsAlive()&&enemy.IsSpawned)
+            if (enemy != null&&enemy.IsAlive()&&enemy.currentState==EnemySpawn.SpawnState.Spawned)
             {
                 if (Vector3.Distance(position, enemy.transform.position) <= maxRange)
                 {
@@ -47,7 +49,8 @@ public class EnemySpawn : MonoBehaviour, ISpawnable
         character = GetComponent<CharacterObject>();
         enemyHealth = GetComponent<HealthManager>();
         SpawnPos = transform.position;
-        
+        container = transform.parent;
+
     }
     // Start is called before the first frame update
     void Start()
@@ -57,7 +60,7 @@ public class EnemySpawn : MonoBehaviour, ISpawnable
         //{
         //    defaultLayer = gameObject.layer;
         //}
-        if (!IsSpawned && !(character.controlType==CharacterObject.ControlType.PLAYER || character.controlType == CharacterObject.ControlType.OBJECT || character.controlType == CharacterObject.ControlType.DUMMY))
+        if (currentState != EnemySpawn.SpawnState.Spawned && !(character.controlType==CharacterObject.ControlType.PLAYER || character.controlType == CharacterObject.ControlType.OBJECT || character.controlType == CharacterObject.ControlType.DUMMY))
         {
             HideCharacter();
         }
@@ -88,18 +91,45 @@ public class EnemySpawn : MonoBehaviour, ISpawnable
         //    IsSpawned = false;
         //}
     }
+    public void RespawnPrep()
+    {
+        if (enemyHealth == null)
+            enemyHealth = GetComponent<HealthManager>();
+        enemyHealth.SetMaxHealth();
+        enemyHealth.IsDead = false;
+        enemyHealth.isDesperation = false;
+        SpawnStateSwitch(1);
+        Debug.Log("62: "+gameObject.name);
+        //isKilled = false;
+    }
+    public void SpawnStateSwitch(int index)
+    {
+        switch (index)
+        {
+            case 0:
+                currentState = SpawnState.Despawned;
+                break;
+            case 1:
+                currentState = SpawnState.Spawned;
+                break;
+            case 2:
+                currentState = SpawnState.Killed;
+                break;
+        }
+        //Debug.Log("SpawnState: "+currentState.ToString());
+    }
     public void Spawn(int type)
     {
         ShowCharacter();
 
-        if (enemyHealth==null)
-            enemyHealth = GetComponent<HealthManager>();
-        if (character==null)
-            character = GetComponent<CharacterObject>();
+        //if (enemyHealth==null)
+        //    enemyHealth = GetComponent<HealthManager>();
+        //if (character==null)
+        //    character = GetComponent<CharacterObject>();
         enemyHealth.SetMaxHealth();
         enemyHealth.IsDead=false;
         IsSpawned = true;
-
+        SpawnStateSwitch(1);
         switch (type)
         {
             case 0://Enemy
@@ -122,11 +152,11 @@ public class EnemySpawn : MonoBehaviour, ISpawnable
     }
     public void Kill()
     {
-        if (eSpawner!=null)
-        {
-            //eSpawner.RemoveEnemyFromList(this);
-        }
-        isKilled = true;
+        //if (eSpawner!=null)
+        //{
+        //    //eSpawner.RemoveEnemyFromList(this);
+        //}
+        SpawnStateSwitch(2);
         
         DeSpawn();
     }
@@ -138,10 +168,15 @@ public class EnemySpawn : MonoBehaviour, ISpawnable
             HideCharacter();
             enemyHealth.SetMaxHealth();
             enemyHealth.IsDead = true;
+            enemyHealth.isDesperation = false;
         }
-        IsSpawned = false;
-        //transform.SetParent(null);
-        transform.position = SpawnPos;
+        //IsSpawned = false;
+        if (currentState == SpawnState.Spawned)
+        {
+            SpawnStateSwitch(0);
+        }
+            //transform.SetParent(null);
+            transform.position = SpawnPos;
         transform.SetParent(container);
     }
     public bool IsAlive()

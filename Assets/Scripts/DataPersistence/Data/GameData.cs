@@ -31,14 +31,14 @@ public class GameData
         unlockedSkillsData = new List<string>();
         upgradesCollected = new List<string>();
         energyTanksCollected = new List<string>();
-        //Options Menu
-        //Video Settings
-        resolutionIndex = 3;
-        isFullScreen=false;
-        isVSync = false;
-        visibleHealth=false;
-        //AudioSettings
-        masterVolume = new float[] {5,5,5};
+        ////Options Menu
+        ////Video Settings
+        //resolutionIndex = 3;
+        //isFullScreen=false;
+        //isVSync = false;
+        //visibleHealth=false;
+        ////AudioSettings
+        //masterVolume = new float[] {5,5,5};
 }
     public int GetPercentageUnlocked()
     {

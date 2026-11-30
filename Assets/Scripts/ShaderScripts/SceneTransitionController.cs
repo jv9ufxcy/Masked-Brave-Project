@@ -12,6 +12,9 @@ public class SceneTransitionController : MonoBehaviour
     private Image transitionImage;
     public float transitionSpeed = 2f;
     private bool shouldReveal;
+
+    public enum LoadState { load, reload};
+    private LoadState loadState;
     private void Awake()
     {
         if (instance == null)
@@ -40,11 +43,20 @@ public class SceneTransitionController : MonoBehaviour
         }
         else
         {
-            //LoadScene(SceneToLoad);
             transitionImage.material.SetFloat("_Cutoff", Mathf.MoveTowards(transitionImage.material.GetFloat("_Cutoff"), -0.1f, transitionSpeed * Time.deltaTime));
             if (transitionImage.material.GetFloat("_Cutoff") == -0.1f)
             {
-                SceneManager.LoadScene(SceneToLoad);
+                switch (loadState)
+                {
+                    case LoadState.load:
+                        SceneManager.LoadScene(SceneToLoad);
+                        break;
+                    case LoadState.reload:
+                        break;
+                    default:
+                        break;
+                }
+                
             }
         }
     }
@@ -57,11 +69,22 @@ public class SceneTransitionController : MonoBehaviour
     {
         AudioManager.instance.PlaySound(transitionAudioEvent);
     }
+    public void ReLoadScene(string sceneToLoad)
+    {
+        loadState = LoadState.reload;
+        TransitionState(false);
+    }
     public void LoadScene(string sceneToLoad)
     {
+        loadState = LoadState.load;
         DataPersistenceManager.instance.SaveGame();
         SceneToLoad = sceneToLoad;
-        shouldReveal = false;
+        TransitionState(false);
+    }
+
+    public void TransitionState(bool reveal)
+    {
+        shouldReveal = reveal;
         PlayTransitionAudio();
     }
 }

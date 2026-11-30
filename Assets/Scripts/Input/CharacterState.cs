@@ -65,7 +65,7 @@ public class CharacterState
         }
         if (character.specialMeter < meterReq)
         {
-            character.OnPoorMeter();
+            character.OnPoorMeter(meterReq);
             return false;
         }
         else

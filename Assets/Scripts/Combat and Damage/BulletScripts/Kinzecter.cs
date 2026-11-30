@@ -1,8 +1,9 @@
-﻿using System.Collections;
+﻿using Cinemachine;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Cinemachine;
-using System;
+using static CharacterObject;
 
 
 public class Kinzecter : MonoBehaviour
@@ -164,7 +165,8 @@ public class Kinzecter : MonoBehaviour
                 transform.localScale = new Vector2(thrower.Direction, transform.localScale.y);
 
                 kzRB.velocity = ((thrower.transform.position + offset) - transform.position) * followSpeedDampen;
-                RemoveSavedEnemy();
+                if (_savedEnemy)
+                    RemoveSavedEnemy();
                 break;
             case ThrowingState.Thrown:
                 kinzecterParticles.Play();
@@ -173,7 +175,10 @@ public class Kinzecter : MonoBehaviour
                     kzColl.enabled = false;
                 else
                     kzColl.enabled = true;
-
+                if (isTooSlow&&!SavedEnemy())
+                {
+                    ReturnToPlayer();
+                }
                 kzSprite.enabled = true;
                 if (SavedEnemy())
                 {

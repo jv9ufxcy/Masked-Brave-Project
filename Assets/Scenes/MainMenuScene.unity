@@ -5573,10 +5573,20 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4315861150109546635, guid: c854442a6a347c34e915ff6d9199ab43,
+        type: 3}
+      propertyPath: m_CullTransparentMesh
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4315861150109546638, guid: c854442a6a347c34e915ff6d9199ab43,
         type: 3}
       propertyPath: m_Name
       value: OptionsPanel
+      objectReference: {fileID: 0}
+    - target: {fileID: 4315861150109546638, guid: c854442a6a347c34e915ff6d9199ab43,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4315861150133982126, guid: c854442a6a347c34e915ff6d9199ab43,
         type: 3}
@@ -5925,16 +5935,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4315861152112923885, guid: c854442a6a347c34e915ff6d9199ab43,
         type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4315861152112923885, guid: c854442a6a347c34e915ff6d9199ab43,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4315861152112923885, guid: c854442a6a347c34e915ff6d9199ab43,
-        type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 487425690}
@@ -5943,26 +5943,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 1977305336}
-    - target: {fileID: 4315861152112923885, guid: c854442a6a347c34e915ff6d9199ab43,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
-      value: 
-      objectReference: {fileID: 487425690}
-    - target: {fileID: 4315861152112923885, guid: c854442a6a347c34e915ff6d9199ab43,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4315861152112923885, guid: c854442a6a347c34e915ff6d9199ab43,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: ApplyVideoOptions
-      objectReference: {fileID: 0}
-    - target: {fileID: 4315861152112923885, guid: c854442a6a347c34e915ff6d9199ab43,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 4315861152137419564, guid: c854442a6a347c34e915ff6d9199ab43,
         type: 3}
       propertyPath: m_AnchorMax.y

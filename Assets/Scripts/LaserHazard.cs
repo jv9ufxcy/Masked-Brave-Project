@@ -11,6 +11,7 @@ public class LaserHazard : MonoBehaviour
     public float laserDuration = 1f, maxDist = 16f;
     public float timer, timeToFire=4;
     public Transform firePoint;
+    private float distanceActivation = 16f;
     // Start is called before the first frame update
     void Start()
     {
@@ -26,14 +27,23 @@ public class LaserHazard : MonoBehaviour
             Debug.DrawRay(firePoint.position, -Vector2.up * maxDist, Color.red);
             if (timer <= 0)
             {
-                FireRay();
+                if (Vector3.Distance(transform.position,GameEngine.gameEngine.mainCharacter.transform.position)<= distanceActivation)
+                    FireRay();
+                laserDuration -= Time.fixedDeltaTime;
+                if (laserDuration <= 0)
+                {
+                    lineRend.enabled = false;
+                    timer = timeToFire;
+                    laserDuration = laserActiveTime;
+                }
             }
             else
             {
                 timer -= Time.fixedDeltaTime;
                 if (timer < .5f && timer > 0.12f)
                 {
-                    DisplayLaser();
+                    if (Vector3.Distance(transform.position, GameEngine.gameEngine.mainCharacter.transform.position) <= distanceActivation) 
+                        DisplayLaser();
                     lineRend.startWidth = 0.2f;
                     lineRend.endWidth = 0.2f;
                 }
@@ -70,13 +80,7 @@ public class LaserHazard : MonoBehaviour
             hitEffect.Play();
             hitEffect.transform.position = hitInfo.point;
         }
-        laserDuration -= Time.fixedDeltaTime;
-        if (laserDuration <= 0)
-        {
-            lineRend.enabled = false;
-            timer = timeToFire;
-            laserDuration = laserActiveTime;
-        }
+        
     }
 
     private void DisplayLaser()

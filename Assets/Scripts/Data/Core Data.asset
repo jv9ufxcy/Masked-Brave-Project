@@ -921,7 +921,7 @@ MonoBehaviour:
       length: 10
       hitStun: 30
       hitStop: 5
-      damage: 1
+      damage: 2
       meterGain: 5
       comboValue: 0
       poiseDamage: 2
@@ -934,7 +934,7 @@ MonoBehaviour:
       killMultiplier: 1
     jumpReq: 0
     dashReq: 0
-    meterReq: 10
+    meterReq: 25
     dashCooldownReq: 0
     groundedReq: 0
     wallReq: 0
@@ -1872,7 +1872,7 @@ MonoBehaviour:
       hitStun: 10
       hitStop: 1
       damage: 1
-      meterGain: 1
+      meterGain: 2
       comboValue: 6
       poiseDamage: -1
       attackType: 1
@@ -1887,7 +1887,7 @@ MonoBehaviour:
       hitStun: 10
       hitStop: 1
       damage: 1
-      meterGain: 1
+      meterGain: 2
       comboValue: 7
       poiseDamage: -1
       attackType: 1
@@ -1902,7 +1902,7 @@ MonoBehaviour:
       hitStun: 10
       hitStop: 1
       damage: 1
-      meterGain: 1
+      meterGain: 2
       comboValue: 8
       poiseDamage: -1
       attackType: 1
@@ -1914,7 +1914,7 @@ MonoBehaviour:
       killMultiplier: 1
     jumpReq: 0
     dashReq: 0
-    meterReq: 5
+    meterReq: 25
     dashCooldownReq: 0
     groundedReq: 0
     wallReq: 0
@@ -2007,8 +2007,8 @@ MonoBehaviour:
       length: 3
       hitStun: 10
       hitStop: 1
-      damage: 2
-      meterGain: 1
+      damage: 1
+      meterGain: 2
       comboValue: 6
       poiseDamage: -1
       attackType: 1
@@ -2022,8 +2022,8 @@ MonoBehaviour:
       length: 3
       hitStun: 10
       hitStop: 1
-      damage: 2
-      meterGain: 1
+      damage: 1
+      meterGain: 2
       comboValue: 7
       poiseDamage: -1
       attackType: 1
@@ -2037,8 +2037,8 @@ MonoBehaviour:
       length: 3
       hitStun: 10
       hitStop: 1
-      damage: 2
-      meterGain: 1
+      damage: 1
+      meterGain: 2
       comboValue: 8
       poiseDamage: -1
       attackType: 1
@@ -2050,7 +2050,7 @@ MonoBehaviour:
       killMultiplier: 1
     jumpReq: 0
     dashReq: 0
-    meterReq: 5
+    meterReq: 25
     dashCooldownReq: 0
     groundedReq: 0
     wallReq: 0
@@ -2150,8 +2150,8 @@ MonoBehaviour:
       length: 3
       hitStun: 10
       hitStop: 1
-      damage: 2
-      meterGain: 1
+      damage: 1
+      meterGain: 2
       comboValue: 6
       poiseDamage: -1
       attackType: 1
@@ -2165,8 +2165,8 @@ MonoBehaviour:
       length: 3
       hitStun: 10
       hitStop: 1
-      damage: 2
-      meterGain: 1
+      damage: 1
+      meterGain: 2
       comboValue: 7
       poiseDamage: -1
       attackType: 1
@@ -2180,8 +2180,8 @@ MonoBehaviour:
       length: 3
       hitStun: 10
       hitStop: 1
-      damage: 2
-      meterGain: 1
+      damage: 1
+      meterGain: 2
       comboValue: 8
       poiseDamage: -1
       attackType: 1
@@ -2279,8 +2279,8 @@ MonoBehaviour:
       length: 3
       hitStun: 10
       hitStop: 1
-      damage: 2
-      meterGain: 1
+      damage: 1
+      meterGain: 2
       comboValue: 6
       poiseDamage: -1
       attackType: 1
@@ -2294,8 +2294,8 @@ MonoBehaviour:
       length: 3
       hitStun: 10
       hitStop: 1
-      damage: 2
-      meterGain: 1
+      damage: 1
+      meterGain: 2
       comboValue: 7
       poiseDamage: -1
       attackType: 1
@@ -2309,8 +2309,8 @@ MonoBehaviour:
       length: 3
       hitStun: 10
       hitStop: 1
-      damage: 2
-      meterGain: 1
+      damage: 1
+      meterGain: 2
       comboValue: 8
       poiseDamage: -1
       attackType: 1
@@ -2422,8 +2422,8 @@ MonoBehaviour:
       length: 3
       hitStun: 10
       hitStop: 1
-      damage: 2
-      meterGain: 1
+      damage: 1
+      meterGain: 2
       comboValue: 6
       poiseDamage: -1
       attackType: 1
@@ -2437,8 +2437,8 @@ MonoBehaviour:
       length: 3
       hitStun: 10
       hitStop: 1
-      damage: 2
-      meterGain: 1
+      damage: 1
+      meterGain: 2
       comboValue: 7
       poiseDamage: -1
       attackType: 1
@@ -2452,8 +2452,8 @@ MonoBehaviour:
       length: 3
       hitStun: 10
       hitStop: 1
-      damage: 2
-      meterGain: 1
+      damage: 1
+      meterGain: 2
       comboValue: 8
       poiseDamage: -1
       attackType: 1
@@ -3474,7 +3474,7 @@ MonoBehaviour:
       killMultiplier: 1
     jumpReq: 0
     dashReq: 0
-    meterReq: 15
+    meterReq: 25
     dashCooldownReq: 0
     groundedReq: 0
     wallReq: 0
@@ -9643,7 +9643,7 @@ MonoBehaviour:
     windReq: 0
   - stateName: Brave/KinzecterRecall
     index: 0
-    length: 15
+    length: 20
     loop: 0
     blendRate: 0.1
     events:
@@ -9665,6 +9665,13 @@ MonoBehaviour:
       parameters:
       - name: Player/Kinzecter Call
         val: 0
+    - start: 0
+      end: 20
+      active: 1
+      script: 9
+      parameters:
+      - name: 
+        val: 1
     attacks: []
     jumpReq: 0
     dashReq: 0
@@ -9673,7 +9680,7 @@ MonoBehaviour:
     groundedReq: 0
     wallReq: 0
     uncrouchReq: 0
-    activeTargetReq: 0
+    activeTargetReq: 1
     lockedMoveCheck: 0
     bulletLimit: 0
     windReq: 0
@@ -11666,38 +11673,38 @@ MonoBehaviour:
     windReq: 0
   - stateName: Zoe/BounceDash
     index: 0
-    length: 5
+    length: 10
     loop: 0
     blendRate: 0.1
     events:
     - start: 0
-      end: 5
+      end: 10
       active: 1
       script: 1
       parameters:
       - name: 
-        val: 16
+        val: 9.375
     - start: 0
-      end: 5
+      end: 10
       active: 1
       script: 6
       parameters:
       - name: 
-        val: 1
+        val: -1
     - start: 0
-      end: 5
+      end: 10
       active: 1
       script: 28
       parameters:
       - name: 
-        val: 1.5
+        val: 1
     - start: 0
-      end: 0
+      end: 1
       active: 1
       script: 0
       parameters:
       - name: 
-        val: 20
+        val: 16
     - start: 0
       end: 0
       active: 1
@@ -12154,7 +12161,7 @@ MonoBehaviour:
       hitStun: 10
       hitStop: 1
       damage: 1
-      meterGain: 1
+      meterGain: 2
       comboValue: 6
       poiseDamage: 1
       attackType: 1
@@ -12169,7 +12176,7 @@ MonoBehaviour:
       hitStun: 10
       hitStop: 1
       damage: 1
-      meterGain: 1
+      meterGain: 2
       comboValue: 7
       poiseDamage: 1
       attackType: 1
@@ -12184,7 +12191,7 @@ MonoBehaviour:
       hitStun: 10
       hitStop: 1
       damage: 1
-      meterGain: 1
+      meterGain: 2
       comboValue: 8
       poiseDamage: 1
       attackType: 1
@@ -12196,7 +12203,7 @@ MonoBehaviour:
       killMultiplier: 1
     jumpReq: 0
     dashReq: 0
-    meterReq: 5
+    meterReq: 25
     dashCooldownReq: 15
     groundedReq: 0
     wallReq: 0
@@ -13127,7 +13134,7 @@ MonoBehaviour:
     windReq: 0
   - stateName: Enemy/BruteChaseSlide
     index: 0
-    length: 160
+    length: 130
     loop: 0
     blendRate: 0.1
     events:
@@ -13159,44 +13166,37 @@ MonoBehaviour:
       parameters:
       - name: 
         val: 11.25
-    - start: 55
-      end: 110
-      active: 1
-      script: 31
-      parameters:
-      - name: 
-        val: -2
-    - start: 95
-      end: 135
+    - start: 105
+      end: 105
       active: 1
       script: 1
       parameters:
       - name: 
-        val: 11.25
-    - start: 90
-      end: 90
-      active: 1
-      script: 8
-      parameters:
-      - name: 
-        val: 1
-    - start: 150
-      end: 150
+        val: 5.625
+    - start: 120
+      end: 120
       active: 1
       script: 1
       parameters:
       - name: 
         val: 0
+    - start: 30
+      end: 35
+      active: 1
+      script: 31
+      parameters:
+      - name: 
+        val: -2
     - start: 25
-      end: 125
+      end: 95
       active: 1
       script: 32
       parameters:
       - name: 
         val: 2
     attacks:
-    - start: 46
-      length: 50
+    - start: 36
+      length: 40
       hitStun: 15
       hitStop: 4
       damage: 2
@@ -13210,22 +13210,7 @@ MonoBehaviour:
       hitBoxScale: {x: 2, y: 3, z: 1}
       cancelWindow: 0
       killMultiplier: 0
-    - start: 96
-      length: 25
-      hitStun: 15
-      hitStop: 4
-      damage: 2
-      meterGain: 0
-      comboValue: 1
-      poiseDamage: 0
-      attackType: 0
-      hitAnim: {x: 0, y: 0}
-      knockback: {x: 10, y: 0, z: 0}
-      hitBoxPos: {x: 0, y: 0.5, z: 0}
-      hitBoxScale: {x: 2, y: 3, z: 1}
-      cancelWindow: 0
-      killMultiplier: 0
-    - start: 121
+    - start: 91
       length: 35
       hitStun: 15
       hitStop: 4
@@ -13666,7 +13651,7 @@ MonoBehaviour:
       meterGain: 2
       comboValue: 2
       poiseDamage: 1
-      attackType: 1
+      attackType: 0
       hitAnim: {x: 0, y: 0}
       knockback: {x: 5, y: 0, z: 0}
       hitBoxPos: {x: 1.5, y: 0.5, z: 0}
@@ -13681,7 +13666,7 @@ MonoBehaviour:
       meterGain: 2
       comboValue: 3
       poiseDamage: 2
-      attackType: 1
+      attackType: 0
       hitAnim: {x: 0, y: 0}
       knockback: {x: 10, y: 0, z: 0}
       hitBoxPos: {x: 1.5, y: 0.5, z: 0}
@@ -13735,7 +13720,7 @@ MonoBehaviour:
       meterGain: 2
       comboValue: 1
       poiseDamage: 3
-      attackType: 1
+      attackType: 0
       hitAnim: {x: 0, y: 0}
       knockback: {x: 5, y: -20, z: 0}
       hitBoxPos: {x: 1, y: 0, z: 0}
@@ -17728,7 +17713,7 @@ MonoBehaviour:
       length: 5
       hitStun: 15
       hitStop: 4
-      damage: 0
+      damage: 2
       meterGain: 0
       comboValue: 0
       poiseDamage: 0
@@ -17775,7 +17760,7 @@ MonoBehaviour:
       length: 5
       hitStun: 15
       hitStop: 4
-      damage: 0
+      damage: 2
       meterGain: 0
       comboValue: 0
       poiseDamage: 0
@@ -17790,7 +17775,7 @@ MonoBehaviour:
       length: 5
       hitStun: 25
       hitStop: 4
-      damage: 0
+      damage: 2
       meterGain: 0
       comboValue: 1
       poiseDamage: 0
@@ -21420,7 +21405,7 @@ MonoBehaviour:
     commands: 00000000030000000000000003000000
     clean: 0
     anyOrder: 0
-    checkStep: 0
+    checkStep: 1
     angleChange: 0
     prevAngle: 0
     curAngle: 0
@@ -21430,7 +21415,7 @@ MonoBehaviour:
     commands: 0000000003000000
     clean: 0
     anyOrder: 0
-    checkStep: 0
+    checkStep: 1
     angleChange: 0
     prevAngle: 0
     curAngle: 0
@@ -21440,7 +21425,7 @@ MonoBehaviour:
     commands: 0000000001000000
     clean: 0
     anyOrder: 0
-    checkStep: 0
+    checkStep: 1
     angleChange: 0
     prevAngle: 0
     curAngle: 0
@@ -21450,7 +21435,7 @@ MonoBehaviour:
     commands: 0000000002000000
     clean: 0
     anyOrder: 0
-    checkStep: 0
+    checkStep: 1
     angleChange: 0
     prevAngle: 0
     curAngle: 0
@@ -21460,7 +21445,7 @@ MonoBehaviour:
     commands: 000000000200000003000000
     clean: 0
     anyOrder: 0
-    checkStep: 0
+    checkStep: 1
     angleChange: 0
     prevAngle: 0
     curAngle: 0
@@ -21470,9 +21455,9 @@ MonoBehaviour:
     commands: 00000000030000000200000003000000
     clean: 0
     anyOrder: 0
-    checkStep: 0
+    checkStep: 1
     angleChange: 0
     prevAngle: 0
     curAngle: 0
-  currentMovelistIndex: 0
+  currentMovelistIndex: 2
   currentControllerIndex: 0

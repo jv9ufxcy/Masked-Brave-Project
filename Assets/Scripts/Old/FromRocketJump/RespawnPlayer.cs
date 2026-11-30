@@ -21,18 +21,24 @@ public class RespawnPlayer : MonoBehaviour
     private IEnumerator RespawnWait()
     {
         yield return new WaitForSeconds(2f);
+        SceneTransitionController.instance.ReLoadScene(SceneManager.GetActiveScene().name);
+        yield return new WaitForSeconds(1f);
         if (Checkpoint.currentlyActiveCheckpoint == null)
         {
-            SceneTransitionController.instance.LoadScene(SceneManager.GetActiveScene().name);/* SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);*/
+            transform.position = gm.startingCheckpointPos;
+            
+            CameraController.instance.ChangeActiveCamera(0);
         }
         else
         {
-            //transform.position = gm.lastCheckpointPos;
-            SceneTransitionController.instance.LoadScene(SceneManager.GetActiveScene().name);
-            //if (PlayerRespawnedFromCheckpoint)
-            //{
-
-            //}
+            transform.position = gm.lastCheckpointPos;
+            //SceneTransitionController.instance.LoadScene(SceneManager.GetActiveScene().name);
         }
+        if(EnemySpawner.spawnerInstance)
+            EnemySpawner.spawnerInstance.SetEnemyRoom(false);
+        yield return new WaitForSeconds(1f);
+        SceneTransitionController.instance.TransitionState(true);//fade in
+        Mission.instance.StartMission();
+        yield return new WaitForSeconds(1f);
     }
 }

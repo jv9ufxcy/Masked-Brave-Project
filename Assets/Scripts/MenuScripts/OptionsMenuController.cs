@@ -5,8 +5,20 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
 
-public class OptionsMenuController : MonoBehaviour,IDataPersistence
+public class OptionsMenuController : MonoBehaviour/*,IDataPersistence*/
 {
+    public static OptionsMenuController Instance
+    {
+        get
+        {
+            if (instance == null)
+                instance = FindObjectOfType(typeof(OptionsMenuController)) as OptionsMenuController;
+            return instance;
+        }
+        private set
+        { instance = value; }
+    }
+    private static OptionsMenuController instance;
     public EventSystem eventSystem;
     private AudioManager audioManager;
     private string uiSelectSound = "UI/Select", uiCancelSound = "UI/Cancel", uiCursorSound = "UI/Move Cursor";
@@ -14,6 +26,10 @@ public class OptionsMenuController : MonoBehaviour,IDataPersistence
     {
         ApplyVideoOptions();
         SetAudioLevels();
+    }
+    private void Awake()
+    {
+        instance = this;
     }
     // Start is called before the first frame update
     void Start()
@@ -28,7 +44,7 @@ public class OptionsMenuController : MonoBehaviour,IDataPersistence
     }
     public void PlaySelectSound(int sound)
     {
-        if (audioManager!=null)
+        if (audioManager != null)
         {
             switch (sound)
             {
@@ -54,13 +70,13 @@ public class OptionsMenuController : MonoBehaviour,IDataPersistence
     }
     [Header("Video Settings")]
     [SerializeField] private TextMeshProUGUI resDisplayText;
-    [SerializeField] private Toggle fullScreenToggle,vSyncToggle, hpToggle;
+    [SerializeField] private Toggle fullScreenToggle, vSyncToggle, hpToggle;
     [SerializeField] private List<int> resolutionWidths;
     [SerializeField] private List<int> resolutionHeights;
     [SerializeField] private ResolutionController resolutionCon;
-    private int resolutionIndex=3;
+    private int resolutionIndex = 3;
     private int chosenWidth, chosenHeight;
-    private bool isFullScreen,visibleHealth,isVSync;
+    private bool isFullScreen, visibleHealth, isVSync;
     public void ApplyVideoOptions()//defaults
     {
         //GlobalVars.LoadOptions();
@@ -73,7 +89,7 @@ public class OptionsMenuController : MonoBehaviour,IDataPersistence
         //else
         //    QualitySettings.vSyncCount = 0;
         hpToggle.isOn = visibleHealth;
-        if (resolutionIndex<0)
+        if (resolutionIndex < 0)
         {
             resolutionIndex = 3;
         }
@@ -109,7 +125,7 @@ public class OptionsMenuController : MonoBehaviour,IDataPersistence
         resolutionIndex = index;
         chosenWidth = resolutionWidths[resolutionIndex];
         chosenHeight = resolutionHeights[resolutionIndex];
-        Debug.Log(chosenWidth + " " + chosenHeight);
+        //Debug.Log(chosenWidth + " " + chosenHeight);
         DisplayChosenRes();//show what was set with the text
         PlaySelectSound(2);
     }
@@ -126,7 +142,7 @@ public class OptionsMenuController : MonoBehaviour,IDataPersistence
     }
     [Tooltip("Master, Music, SFX")]
     [SerializeField] private VCAController[] audioControllers;
-    private float[] volumeMaster=new float[3];
+    private float[] volumeMaster = new float [3] {5.0f, 5.0F, 5.0F };
     public void SetAudioLevels()
     {
         for (int i = 0; i < audioControllers.Length; i++)
@@ -134,8 +150,31 @@ public class OptionsMenuController : MonoBehaviour,IDataPersistence
             audioControllers[i].SetSlider(volumeMaster[i]);
         }
     }
+    public class OptionsProfile
+    {
+        //Options Menu
+        //Video Settings
+        public int resolutionIndex = 3;
+        public bool isFullScreen = false;
+        public bool isVSync = false;
+        public bool visibleHealth = false;
+        //AudioSettings
+        public float[] masterVolume = new float[] { 5, 5, 5 };
+    }
+    public OptionsProfile Save()
+    {
+        return new OptionsProfile
+        {
+            resolutionIndex = this.resolutionIndex,
 
-    public void LoadData(GameData data)
+            isFullScreen = this.isFullScreen,
+            isVSync = this.isVSync,
+            visibleHealth = this.visibleHealth,
+
+            masterVolume = this.volumeMaster,
+        };
+    }
+    public void Load(OptionsProfile data)
     {
         this.resolutionIndex = data.resolutionIndex;
         this.isFullScreen = data.isFullScreen;
@@ -144,17 +183,27 @@ public class OptionsMenuController : MonoBehaviour,IDataPersistence
         ApplyVideoOptions();
         this.volumeMaster = data.masterVolume;
         SetAudioLevels();
-        //Debug.Log("Options loaded");
     }
+    //public void LoadData(GameData data)
+    //{
+    //    this.resolutionIndex = data.resolutionIndex;
+    //    this.isFullScreen = data.isFullScreen;
+    //    this.isVSync = data.isVSync;
+    //    this.visibleHealth = data.visibleHealth;
+    //    ApplyVideoOptions();
+    //    this.volumeMaster = data.masterVolume;
+    //    SetAudioLevels();
+    //    //Debug.Log("Options loaded");
+    //}
 
-    public void SaveData(GameData data)
-    {
-        data.resolutionIndex = this.resolutionIndex;
+    //public void SaveData(GameData data)
+    //{
+    //    data.resolutionIndex = this.resolutionIndex;
 
-        data.isFullScreen = this.isFullScreen;
-        data.isVSync = this.isVSync;
-        data.visibleHealth = this.visibleHealth;
+    //    data.isFullScreen = this.isFullScreen;
+    //    data.isVSync = this.isVSync;
+    //    data.visibleHealth = this.visibleHealth;
 
-        data.masterVolume = this.volumeMaster;
-    }
+    //    data.masterVolume = this.volumeMaster;
+    //}
 }
