@@ -9820,6 +9820,7 @@ MonoBehaviour:
   shotgunIndex: 40
   missileIndex: 41
   cycloneIndex: 183
+  airCycloneIndex: 164
   firstCharge: 0
   secondCharge: 0
   chargeIncrement: 1
@@ -9856,7 +9857,9 @@ MonoBehaviour:
   crouchFlag: 0
   fadeTime: 0.5
   shortDashInterval: 0.05
-  dashLength: 0.45
+  afterImageTimer: 0
+  afterImageCount: 6
+  afterStep: 0
   afterImageParent: {fileID: 0}
   whatCountsAsGround:
     serializedVersion: 2
@@ -9920,9 +9923,9 @@ MonoBehaviour:
   isLongRange: 0
   isShortRange: 0
   closeAttackState: 3700000043000000c700000044000000c7000000ca00000043000000
-  rangedAttackState: 3b000000440000003b000000440000003b000000ca00000037000000
+  rangedAttackState: d500000044000000d500000044000000d5000000ca00000037000000
   desperationCAStates: 4d000000470000004d0000004c000000ca0000004500000047000000ca0000004d000000
-  desperationRAStates: 3b000000460000004c0000004c000000ca00000045000000460000003b0000004c000000
+  desperationRAStates: d5000000460000004c0000004c000000ca0000004500000046000000d50000004c000000
   enemyType: 2
   desperationTransitionState: 69
   floatHeight: 2
@@ -10008,6 +10011,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1024
   IsSpawned: 0
+  isKilled: 0
+  spawnFXIndex: 13
+  currentState: 0
 --- !u!50 &5570534887774448015
 Rigidbody2D:
   serializedVersion: 4
@@ -19795,7 +19801,8 @@ SpriteRenderer:
   m_SortingLayerID: -1411348221
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 47578dec803056a4f8f9452988ca97ff, type: 3}
+  m_Sprite: {fileID: 7736336063301819741, guid: 47578dec803056a4f8f9452988ca97ff,
+    type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

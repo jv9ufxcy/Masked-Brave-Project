@@ -130,7 +130,10 @@ public class Mission : MonoBehaviour,IDataPersistence
     {
         yield return new WaitForFixedUpdate();
         MissionPoints = savedScore;
-        EnemySpawner.spawnerInstance.ClearKillList(EnemiesKilled);
+        if (EnemySpawner.spawnerInstance)
+        {
+            EnemySpawner.spawnerInstance.ClearKillList(EnemiesKilled);
+        }
     }
     private void Initialize()
     {

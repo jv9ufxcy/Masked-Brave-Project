@@ -5939,7 +5939,7 @@ MonoBehaviour:
       script: 1
       parameters:
       - name: 
-        val: 8
+        val: 7.5
     - start: 0
       end: 0
       active: 1
@@ -6348,7 +6348,7 @@ MonoBehaviour:
     windReq: 0
   - stateName: Khris/StabArm
     index: 0
-    length: 70
+    length: 75
     loop: 0
     blendRate: 0.1
     events:
@@ -6658,7 +6658,7 @@ MonoBehaviour:
     windReq: 0
   - stateName: Khris/GiantFist
     index: 0
-    length: 80
+    length: 120
     loop: 0
     blendRate: 0.1
     events:
@@ -9803,7 +9803,7 @@ MonoBehaviour:
       script: 14
       parameters:
       - name: Player/Pursuer Form/Streak
-        val: 16
+        val: 15
     - start: 30
       end: 55
       active: 1
@@ -10429,7 +10429,7 @@ MonoBehaviour:
       script: 1
       parameters:
       - name: 
-        val: -32
+        val: -33.75
     - start: 20
       end: 20
       active: 1
@@ -17372,7 +17372,7 @@ MonoBehaviour:
       script: 1
       parameters:
       - name: 
-        val: 24
+        val: 26.25
     - start: 39
       end: 39
       active: 1
@@ -17415,7 +17415,7 @@ MonoBehaviour:
     windReq: 0
   - stateName: Khris/AirDrill
     index: 0
-    length: 45
+    length: 80
     loop: 0
     blendRate: 0.1
     events:
@@ -17425,7 +17425,7 @@ MonoBehaviour:
       script: 7
       parameters:
       - name: 
-        val: 0.7
+        val: 0.75
     - start: 5
       end: 30
       active: 1
@@ -17433,8 +17433,15 @@ MonoBehaviour:
       parameters:
       - name: 
         val: 11.25
-    - start: 30
-      end: 45
+    - start: 45
+      end: 60
+      active: 1
+      script: 1
+      parameters:
+      - name: 
+        val: 5.625
+    - start: 60
+      end: 90
       active: 1
       script: 1
       parameters:
@@ -17447,8 +17454,8 @@ MonoBehaviour:
       parameters:
       - name: Props/Slime Bounce
         val: 0
-    - start: 15
-      end: 15
+    - start: 0
+      end: 0
       active: 1
       script: 14
       parameters:
@@ -17530,7 +17537,7 @@ MonoBehaviour:
       script: 1
       parameters:
       - name: 
-        val: -32
+        val: -33.75
     - start: 10
       end: 10
       active: 1
@@ -18026,12 +18033,40 @@ MonoBehaviour:
     lockedMoveCheck: 0
     bulletLimit: 0
     windReq: 0
-  - stateName: Enemy/NEWSTATE
+  - stateName: Khris/JumpForward
     index: 0
-    length: 0
+    length: 60
     loop: 0
     blendRate: 0.1
-    events: []
+    events:
+    - start: 5
+      end: 5
+      active: 1
+      script: 7
+      parameters:
+      - name: 
+        val: 0.75
+    - start: 0
+      end: 30
+      active: 1
+      script: 1
+      parameters:
+      - name: 
+        val: 7.5
+    - start: 0
+      end: 0
+      active: 1
+      script: 14
+      parameters:
+      - name: Props/Slime Bounce
+        val: 0
+    - start: 40
+      end: 60
+      active: 1
+      script: 1
+      parameters:
+      - name: 
+        val: 0
     attacks: []
     jumpReq: 0
     dashReq: 0
