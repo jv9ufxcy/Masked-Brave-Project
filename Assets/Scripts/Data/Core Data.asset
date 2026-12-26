@@ -7629,18 +7629,57 @@ MonoBehaviour:
     - start: 15
       end: 15
       active: 1
-      script: 10
+      script: 5
       parameters:
       - name: 
+        val: 2
+      - name: 
+        val: 0.5
+      - name: 
         val: 0
       - name: 
-        val: 15
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
       - name: 
         val: 1
       - name: 
         val: 1
       - name: 
+        val: 1
+      - name: 
         val: 0
+      - name: 
+        val: 41
+    - start: 20
+      end: 20
+      active: 1
+      script: 5
+      parameters:
+      - name: 
+        val: 3.5
+      - name: 
+        val: 0.5
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 1
+      - name: 
+        val: 1
+      - name: 
+        val: 1
+      - name: 
+        val: 0
+      - name: 
+        val: 39
     attacks:
     - start: 16
       length: 5
@@ -7648,13 +7687,28 @@ MonoBehaviour:
       hitStop: 5
       damage: 3
       meterGain: 0
-      comboValue: 1
+      comboValue: 3
       poiseDamage: 2
       attackType: 0
       hitAnim: {x: 2, y: 0}
-      knockback: {x: 5, y: 0, z: 0}
+      knockback: {x: 15, y: 0, z: 0}
       hitBoxPos: {x: 1, y: 0.5, z: 0}
       hitBoxScale: {x: 2, y: 1, z: 1}
+      cancelWindow: 0
+      killMultiplier: 1
+    - start: 21
+      length: 5
+      hitStun: 15
+      hitStop: 5
+      damage: 3
+      meterGain: 0
+      comboValue: 3
+      poiseDamage: 2
+      attackType: 0
+      hitAnim: {x: 2, y: 0}
+      knockback: {x: 15, y: 0, z: 0}
+      hitBoxPos: {x: 3, y: 0.5, z: 0}
+      hitBoxScale: {x: 4, y: 1, z: 1}
       cancelWindow: 0
       killMultiplier: 1
     jumpReq: 0
@@ -7670,19 +7724,19 @@ MonoBehaviour:
     windReq: 0
   - stateName: Roy/PunchCombo
     index: 0
-    length: 115
+    length: 110
     loop: 0
     blendRate: 0.1
     events:
-    - start: 35
-      end: 45
+    - start: 0
+      end: 20
       active: 1
       script: 1
       parameters:
       - name: 
         val: 13.125
-    - start: 50
-      end: 55
+    - start: 25
+      end: 50
       active: 1
       script: 1
       parameters:
@@ -7691,90 +7745,374 @@ MonoBehaviour:
     - start: 30
       end: 30
       active: 1
-      script: 14
+      script: 2
       parameters:
-      - name: Enemy/Roy/Roy ShieldThrow
-        val: 0
-    - start: 10
-      end: 15
+      - name: 
+        val: 1
+    - start: 85
+      end: 85
       active: 1
       script: 1
       parameters:
       - name: 
         val: 13.125
-    - start: 15
-      end: 20
+    - start: 90
+      end: 90
       active: 1
       script: 1
       parameters:
       - name: 
         val: 0
-    - start: 10
-      end: 10
+    - start: 35
+      end: 35
       active: 1
       script: 14
       parameters:
-      - name: PunchWoosh
+      - name: Enemy/Roy/Roy ShieldThrow
         val: 0
-    - start: 15
-      end: 15
+    - start: 55
+      end: 55
       active: 1
-      script: 10
+      script: 14
+      parameters:
+      - name: Enemy/Roy/Roy ShieldThrow
+        val: 0
+    - start: 85
+      end: 85
+      active: 1
+      script: 14
+      parameters:
+      - name: Enemy/Roy/Roy ShieldThrow
+        val: 0
+    - start: 35
+      end: 35
+      active: 1
+      script: 5
       parameters:
       - name: 
+        val: 2
+      - name: 
+        val: 0.5
+      - name: 
         val: 0
       - name: 
-        val: 15
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
       - name: 
         val: 1
       - name: 
         val: 1
       - name: 
+        val: 1
+      - name: 
         val: 0
+      - name: 
+        val: 39
+    - start: 45
+      end: 45
+      active: 1
+      script: 5
+      parameters:
+      - name: 
+        val: 1.5
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 1
+      - name: 
+        val: -1
+      - name: 
+        val: 1
+      - name: 
+        val: 0
+      - name: 
+        val: 39
+    - start: 55
+      end: 55
+      active: 1
+      script: 5
+      parameters:
+      - name: 
+        val: 2
+      - name: 
+        val: 0.5
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 1
+      - name: 
+        val: 1
+      - name: 
+        val: 1
+      - name: 
+        val: 0
+      - name: 
+        val: 39
+    - start: 65
+      end: 65
+      active: 1
+      script: 5
+      parameters:
+      - name: 
+        val: 1.5
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 1
+      - name: 
+        val: -1
+      - name: 
+        val: 1
+      - name: 
+        val: 0
+      - name: 
+        val: 39
+    - start: 30
+      end: 30
+      active: 1
+      script: 5
+      parameters:
+      - name: 
+        val: 2
+      - name: 
+        val: 0.5
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 1
+      - name: 
+        val: 1
+      - name: 
+        val: 1
+      - name: 
+        val: 0
+      - name: 
+        val: 41
+    - start: 40
+      end: 40
+      active: 1
+      script: 5
+      parameters:
+      - name: 
+        val: 1.5
+      - name: 
+        val: 0.5
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 1
+      - name: 
+        val: 1
+      - name: 
+        val: 1
+      - name: 
+        val: 0
+      - name: 
+        val: 41
     - start: 50
       end: 50
       active: 1
-      script: 10
+      script: 5
       parameters:
+      - name: 
+        val: 2
+      - name: 
+        val: 0.5
       - name: 
         val: 0
       - name: 
-        val: 15
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 1
+      - name: 
+        val: 1
       - name: 
         val: 1
       - name: 
         val: 0
       - name: 
+        val: 41
+    - start: 60
+      end: 60
+      active: 1
+      script: 5
+      parameters:
+      - name: 
+        val: 1.5
+      - name: 
+        val: 0.5
+      - name: 
         val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 1
+      - name: 
+        val: 1
+      - name: 
+        val: 1
+      - name: 
+        val: 0
+      - name: 
+        val: 41
+    - start: 85
+      end: 85
+      active: 1
+      script: 5
+      parameters:
+      - name: 
+        val: 2
+      - name: 
+        val: 0.5
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 1
+      - name: 
+        val: 1
+      - name: 
+        val: 1
+      - name: 
+        val: 0
+      - name: 
+        val: 41
+    - start: 90
+      end: 90
+      active: 1
+      script: 5
+      parameters:
+      - name: 
+        val: 3.5
+      - name: 
+        val: 0.5
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 0
+      - name: 
+        val: 1
+      - name: 
+        val: 1
+      - name: 
+        val: 1
+      - name: 
+        val: 0
+      - name: 
+        val: 39
     attacks:
-    - start: 16
-      length: 5
+    - start: 36
+      length: 15
       hitStun: 20
       hitStop: 5
-      damage: 3
+      damage: 2
       meterGain: 0
       comboValue: 1
       poiseDamage: 2
       attackType: 0
-      hitAnim: {x: 0, y: 0}
-      knockback: {x: 10, y: 0, z: 0}
+      hitAnim: {x: 1, y: 0}
+      knockback: {x: 4, y: 0, z: 0}
       hitBoxPos: {x: 1, y: 0.5, z: 0}
       hitBoxScale: {x: 2, y: 1, z: 1}
       cancelWindow: 0
       killMultiplier: 1
     - start: 56
+      length: 15
+      hitStun: 20
+      hitStop: 5
+      damage: 2
+      meterGain: 0
+      comboValue: 2
+      poiseDamage: 2
+      attackType: 0
+      hitAnim: {x: 1, y: 0}
+      knockback: {x: 4, y: 0, z: 0}
+      hitBoxPos: {x: 1, y: 0.5, z: 0}
+      hitBoxScale: {x: 2, y: 1, z: 1}
+      cancelWindow: 0
+      killMultiplier: 1
+    - start: 86
       length: 5
       hitStun: 20
       hitStop: 5
       damage: 4
       meterGain: 0
-      comboValue: 2
+      comboValue: 3
       poiseDamage: 2
       attackType: 0
       hitAnim: {x: 0, y: 0}
-      knockback: {x: 30, y: 20, z: 0}
-      hitBoxPos: {x: 1, y: 1, z: 0}
-      hitBoxScale: {x: 2, y: 2, z: 1}
+      knockback: {x: 15, y: 0, z: 0}
+      hitBoxPos: {x: 1, y: 0.5, z: 0}
+      hitBoxScale: {x: 2, y: 1, z: 1}
+      cancelWindow: 0
+      killMultiplier: 1
+    - start: 91
+      length: 5
+      hitStun: 20
+      hitStop: 5
+      damage: 4
+      meterGain: 0
+      comboValue: 3
+      poiseDamage: 2
+      attackType: 0
+      hitAnim: {x: 0, y: 0}
+      knockback: {x: 15, y: 0, z: 0}
+      hitBoxPos: {x: 3, y: 0.5, z: 0}
+      hitBoxScale: {x: 4, y: 1, z: 1}
       cancelWindow: 0
       killMultiplier: 1
     jumpReq: 0
@@ -17178,12 +17516,26 @@ MonoBehaviour:
     lockedMoveCheck: 0
     bulletLimit: 0
     windReq: 0
-  - stateName: Roy/NEWSTATE
+  - stateName: Roy/Dash
     index: 0
-    length: 0
+    length: 45
     loop: 0
     blendRate: 0.1
-    events: []
+    events:
+    - start: 0
+      end: 20
+      active: 1
+      script: 1
+      parameters:
+      - name: 
+        val: 13.125
+    - start: 25
+      end: 25
+      active: 1
+      script: 1
+      parameters:
+      - name: 
+        val: 0
     attacks: []
     jumpReq: 0
     dashReq: 0
@@ -21291,6 +21643,9 @@ MonoBehaviour:
   - {fileID: 5824947849422882743, guid: f929046c868d67c4f87dbcabe8574e18, type: 3}
   - {fileID: 5824947849422882743, guid: b33c8f5414473984e82e281f5b54cd2a, type: 3}
   - {fileID: 5824947849422882743, guid: 814429b23f2efff48ba0773beb5a85af, type: 3}
+  - {fileID: 7459617967329291029, guid: 4b7d2346ea8d680419213fe000c80d53, type: 3}
+  - {fileID: 7459617967329291029, guid: df42b16fa1c9dfd45983914301782928, type: 3}
+  - {fileID: 9092995334190695525, guid: b41e9d439dc2ed5439ff7121f5a1eabd, type: 3}
   rawInputs:
   - inputType: 0
     name: Ps4X

@@ -24245,6 +24245,7 @@ MonoBehaviour:
   shotgunIndex: 40
   missileIndex: 41
   cycloneIndex: 183
+  airCycloneIndex: 164
   firstCharge: 0
   secondCharge: 0
   chargeIncrement: 1
@@ -24281,7 +24282,9 @@ MonoBehaviour:
   crouchFlag: 0
   fadeTime: 0.5
   shortDashInterval: 0.05
-  dashLength: 0.45
+  afterImageTimer: 0
+  afterImageCount: 6
+  afterStep: 0
   afterImageParent: {fileID: 0}
   whatCountsAsGround:
     serializedVersion: 2
@@ -24344,10 +24347,10 @@ MonoBehaviour:
   isAggroRange: 0
   isLongRange: 0
   isShortRange: 0
-  closeAttackState: 4f00000053000000500000004f0000005000000051000000
-  rangedAttackState: 4f0000004f000000510000004f0000005100000051000000
-  desperationCAStates: 500000005200000053000000520000005000000051000000
-  desperationRAStates: 50000000510000004f000000510000005000000051000000
+  closeAttackState: 4f00000053000000500000004f00000053000000c4000000
+  rangedAttackState: c40000004f000000510000004f000000c400000051000000
+  desperationCAStates: 50000000c4000000520000005100000050000000c4000000
+  desperationRAStates: 500000005100000051000000c40000005000000051000000
   enemyType: 0
   desperationTransitionState: 83
   floatHeight: 2
@@ -24433,6 +24436,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1024
   IsSpawned: 0
+  isKilled: 0
+  spawnFXIndex: 13
+  currentState: 0
 --- !u!50 &8584392014054773744
 Rigidbody2D:
   serializedVersion: 4
